@@ -36,7 +36,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-[#C9B8A0] leading-relaxed mb-4">
-              Bengaluru's favourite indie coffee brand. Brewing joy since 2016 from farm to cup. 
+              Bengaluru&apos;s favourite indie coffee brand. Brewing joy since 2016 from farm to cup. 
               Proudly Indian. 🇮🇳
             </p>
             <div className="flex gap-3">
@@ -83,12 +83,6 @@ export default function Footer() {
               <li className="flex items-start gap-2">
                 <span>📧</span>
                 <a href="mailto:hello@artisancoffee.in" className="hover:text-[#4F9C8F] transition-colors">hello@artisancoffee.in</a>
-              </li>
-              <li className="flex items-start gap-2">
-                <span>💬</span>
-                <a href="https://wa.me/918012345678" target="_blank" rel="noopener noreferrer" className="hover:text-[#25D366] transition-colors">
-                  WhatsApp Us
-                </a>
               </li>
               <li className="flex items-start gap-2">
                 <span>📍</span>

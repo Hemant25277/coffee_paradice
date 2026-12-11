@@ -98,17 +98,6 @@ export default function FinalCTA() {
             />
             <span className="relative">Explore Full Menu ↓</span>
           </motion.button>
-
-          <motion.a
-            href="https://wa.me/918012345678"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.06 }}
-            whileTap={{ scale: 0.97 }}
-            className="px-10 py-5 bg-transparent border border-[#3D2820] hover:border-[#4F9C8F]/60 text-[#C9B8A0] hover:text-[#F5E6D3] rounded-full text-lg font-semibold transition-all"
-          >
-            💬 WhatsApp Order
-          </motion.a>
         </motion.div>
 
         {/* Rotating sparkle */}

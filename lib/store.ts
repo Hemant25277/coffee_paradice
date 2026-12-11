@@ -10,12 +10,23 @@ export interface CartItem {
   quantity: number;
 }
 
+export interface Customer {
+  name: string;
+  phone: string;
+  email: string;
+  address: string;
+  city: string;
+  pincode: string;
+}
+
 export interface Order {
   id: string;
   items: CartItem[];
   total: number;
   status: 'confirmed' | 'preparing' | 'ready';
   createdAt: string;
+  customer?: Customer;
+  paymentMethod?: string;
 }
 
 // In-memory stores (reset on server restart — fine for demo)

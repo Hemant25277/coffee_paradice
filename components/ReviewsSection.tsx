@@ -56,7 +56,7 @@ function ReviewCard({ review, index }: { review: Review; index: number }) {
       </div>
 
       {/* Text */}
-      <p className="text-sm text-[#C9B8A0] leading-relaxed italic">"{review.text}"</p>
+      <p className="text-sm text-[#C9B8A0] leading-relaxed italic">&quot;{review.text}&quot;</p>
 
       {/* Footer */}
       <div className="flex items-center justify-between pt-2 border-t border-[#3D2820]">

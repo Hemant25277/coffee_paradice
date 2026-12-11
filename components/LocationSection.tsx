@@ -118,14 +118,6 @@ export default function LocationSection() {
                   >
                     🗺️ Get Directions
                   </a>
-                  <a
-                    href={`https://wa.me/91${loc.phone.replace(/\D/g,'').slice(-10)}?text=Hi, I'd like to know more about your cafe!`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 py-2.5 text-center text-sm bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/30 text-[#25D366] rounded-xl transition-all"
-                  >
-                    💬 WhatsApp Us
-                  </a>
                 </div>
               </div>
             </motion.div>

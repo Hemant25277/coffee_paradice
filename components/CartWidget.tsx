@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useRouter } from 'next/navigation';
 import { useToast } from './Toast';
 
 interface CartItem {
@@ -13,11 +14,11 @@ interface CartItem {
 }
 
 export default function CartWidget() {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [itemCount, setItemCount] = useState(0);
   const [total, setTotal] = useState(0);
-  const [placing, setPlacing] = useState(false);
   const { showToast } = useToast();
 
   const fetchCart = async () => {
@@ -39,28 +40,13 @@ export default function CartWidget() {
     return () => clearInterval(interval);
   }, []);
 
-  const handlePlaceOrder = async () => {
-    if (cart.length === 0) return;
-    setPlacing(true);
-    try {
-      const res = await fetch('/api/orders', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({}),
-      });
-      const data = await res.json();
-      if (data.success) {
-        showToast(`🎉 ${data.message}`, 'success');
-        setIsOpen(false);
-        fetchCart();
-      } else {
-        showToast(data.message || 'Order failed', 'error');
-      }
-    } catch {
-      showToast('Failed to place order. Try again.', 'error');
-    } finally {
-      setPlacing(false);
+  const handlePlaceOrder = () => {
+    if (cart.length === 0) {
+      showToast('Your cart is empty!', 'error');
+      return;
     }
+    setIsOpen(false);
+    router.push('/checkout');
   };
 
   const handleClearCart = async () => {
@@ -176,10 +162,9 @@ export default function CartWidget() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={handlePlaceOrder}
-                  disabled={placing}
-                  className="w-full py-4 bg-gradient-to-r from-[#4F9C8F] to-[#3D8B7F] text-white rounded-xl font-semibold font-['Inter'] text-lg disabled:opacity-50 shadow-lg shadow-[#4F9C8F]/30"
+                  className="w-full py-4 bg-gradient-to-r from-[#4F9C8F] to-[#3D8B7F] text-white rounded-xl font-semibold font-['Inter'] text-lg shadow-lg shadow-[#4F9C8F]/30"
                 >
-                  {placing ? 'Placing Order…' : '☕ Place Order'}
+                  🛒 Proceed to Checkout
                 </motion.button>
                 <button
                   onClick={handleClearCart}

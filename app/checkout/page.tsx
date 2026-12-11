@@ -129,7 +129,7 @@ export default function CheckoutPage() {
           </div>
           <div className="space-y-2 text-sm text-[#C9B8A0] mb-8">
             <p>📦 Estimated delivery: <span className="text-[#F5E6D3]">30–45 minutes</span></p>
-            <p>📞 We'll call you at <span className="text-[#F5E6D3]">+91 {form.phone}</span></p>
+            <p>📞 We&apos;ll call you at <span className="text-[#F5E6D3]">+91 {form.phone}</span></p>
           </div>
           <motion.button
             whileHover={{ scale: 1.04 }}

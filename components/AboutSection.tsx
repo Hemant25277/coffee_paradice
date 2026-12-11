@@ -1,7 +1,5 @@
 'use client';
 import { motion } from 'framer-motion';
-import AmbientOrbs from './AmbientOrbs';
-import SplitHeading from './SplitHeading';
 
 const milestones = [
   { year: '2016', event: 'Founded in a small garage in Indiranagar, Bengaluru with just 3 blends.' },
@@ -14,7 +12,6 @@ const milestones = [
 export default function AboutSection() {
   return (
     <section id="about" className="py-24 px-4 md:px-8 relative overflow-hidden">
-      <AmbientOrbs opacity={0.06} />
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -26,11 +23,9 @@ export default function AboutSection() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-[#4F9C8F] text-xs tracking-widest uppercase mb-3">Our Story</p>
-            <SplitHeading
-              text="Born in Bengaluru, Brewed with Love"
-              className="text-4xl md:text-5xl font-bold text-[#F5E6D3] mb-6 leading-tight"
-              tag="h2"
-            />
+            <h2 className="text-4xl md:text-5xl font-bold text-[#F5E6D3] mb-6 leading-tight">
+              Born in Bengaluru, Brewed with Love
+            </h2>
             <p className="text-[#C9B8A0] text-sm leading-relaxed mb-4">
               Artisan Coffee started as a dream in a Bengaluru garage. Two coffee-obsessed friends — Kiran and Meera — were tired of paying ₹600 for average coffee at soulless chains. They believed India deserved better.
             </p>

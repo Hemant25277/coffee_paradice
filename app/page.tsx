@@ -10,7 +10,6 @@ import LocationSection from '@/components/LocationSection';
 import StatsSection from '@/components/StatsSection';
 import AboutSection from '@/components/AboutSection';
 import Newsletter from '@/components/Newsletter';
-import WhatsAppButton from '@/components/WhatsAppButton';
 import Footer from '@/components/Footer';
 import MarqueeTicker from '@/components/MarqueeTicker';
 
@@ -27,7 +26,6 @@ export default function Home() {
 
       {/* Floating Widgets */}
       <CartWidget />
-      <WhatsAppButton />
 
       {/* Hero: Scroll-Triggered Canvas Animation */}
       <HeroCanvasAnimation />

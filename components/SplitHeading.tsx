@@ -1,36 +1,26 @@
 'use client';
 import { motion } from 'framer-motion';
-import { useRef } from 'react';
+import React from 'react';
 
 interface SplitHeadingProps {
   text: string;
   className?: string;
-  delay?: number;
-  tag?: 'h1' | 'h2' | 'h3';
+  tag?: keyof React.JSX.IntrinsicElements;
 }
 
-export default function SplitHeading({
-  text,
-  className = '',
-  delay = 0,
-  tag: Tag = 'h2',
-}: SplitHeadingProps) {
+export default function SplitHeading({ text, className = '', tag = 'h2' }: SplitHeadingProps) {
+  const Tag = tag as any;
   const words = text.split(' ');
-
   return (
-    <Tag className={`overflow-hidden ${className}`}>
-      {words.map((word, wi) => (
-        <span key={wi} className="inline-block overflow-hidden mr-[0.25em]">
+    <Tag className={className}>
+      {words.map((word, i) => (
+        <span key={i} className="inline-block overflow-hidden mr-[0.25em] align-top">
           <motion.span
+            initial={{ y: '100%' }}
+            whileInView={{ y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="inline-block"
-            initial={{ y: '110%', opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{
-              duration: 0.65,
-              ease: [0.22, 1, 0.36, 1],
-              delay: delay + wi * 0.08,
-            }}
           >
             {word}
           </motion.span>

@@ -1,13 +1,29 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+import { createClient } from '@/utils/supabase/server';
 import { reviews as staticReviews, Review } from '@/data/reviews';
-
-// In-memory store for user-submitted reviews
-const userReviews: Review[] = [];
 
 // GET /api/reviews — return all reviews
 export async function GET() {
-  const all = [...userReviews, ...staticReviews];
+  let dbReviews: Review[] = [];
+
+  try {
+    const supabase = createClient(await cookies());
+    const { data, error } = await supabase
+      .from('reviews')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!error && data) {
+      dbReviews = data as Review[];
+    }
+  } catch {
+    // Fallback to static reviews
+  }
+
+  const all = [...dbReviews, ...staticReviews];
   const avgRating = all.reduce((s, r) => s + r.rating, 0) / all.length;
+
   return NextResponse.json({
     success: true,
     data: all,
@@ -19,7 +35,7 @@ export async function GET() {
 // POST /api/reviews — submit a new review
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json() as {
+    const body = (await req.json()) as {
       name: string;
       city: string;
       rating: number;
@@ -30,7 +46,10 @@ export async function POST(req: NextRequest) {
     const { name, city, rating, text, drink } = body;
 
     if (!name || !text || !rating) {
-      return NextResponse.json({ success: false, message: 'Name, rating, and review text are required.' }, { status: 400 });
+      return NextResponse.json(
+        { success: false, message: 'Name, rating, and review text are required.' },
+        { status: 400 }
+      );
     }
 
     const review: Review = {
@@ -45,7 +64,9 @@ export async function POST(req: NextRequest) {
       drink: drink?.trim() || 'House Blend',
     };
 
-    userReviews.unshift(review);
+    const supabase = createClient(await cookies());
+    const { error } = await supabase.from('reviews').insert(review);
+    if (error) throw error;
 
     return NextResponse.json({
       success: true,
